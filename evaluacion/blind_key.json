@@ -1,0 +1,262 @@
+{
+ "m01": {
+  "file": "corpus/ia/java/BubbleSort.java",
+  "label": "IA",
+  "lang": "java"
+ },
+ "m02": {
+  "file": "corpus/humano/java/SelectionSort.java",
+  "label": "Humano",
+  "lang": "java"
+ },
+ "m03": {
+  "file": "corpus/ia/java/CheckAnagrams.java",
+  "label": "IA",
+  "lang": "java"
+ },
+ "m04": {
+  "file": "corpus/humano/java/Armstrong.java",
+  "label": "Humano",
+  "lang": "java"
+ },
+ "m05": {
+  "file": "corpus/humano/java/InsertionSort.java",
+  "label": "Humano",
+  "lang": "java"
+ },
+ "m06": {
+  "file": "corpus/ia/python/sieve_of_eratosthenes.py",
+  "label": "IA",
+  "lang": "python"
+ },
+ "m07": {
+  "file": "corpus/ia/java/QuickSort.java",
+  "label": "IA",
+  "lang": "java"
+ },
+ "m08": {
+  "file": "corpus/humano/python/insertion_sort.py",
+  "label": "Humano",
+  "lang": "python"
+ },
+ "m09": {
+  "file": "corpus/humano/java/SieveOfEratosthenes.java",
+  "label": "Humano",
+  "lang": "java"
+ },
+ "m10": {
+  "file": "corpus/humano/java/GCD.java",
+  "label": "Humano",
+  "lang": "java"
+ },
+ "m11": {
+  "file": "corpus/ia/python/binary_search.py",
+  "label": "IA",
+  "lang": "python"
+ },
+ "m12": {
+  "file": "corpus/humano/java/CheckAnagrams.java",
+  "label": "Humano",
+  "lang": "java"
+ },
+ "m13": {
+  "file": "corpus/ia/java/PrimeCheck.java",
+  "label": "IA",
+  "lang": "java"
+ },
+ "m14": {
+  "file": "corpus/ia/python/armstrong_numbers.py",
+  "label": "IA",
+  "lang": "python"
+ },
+ "m15": {
+  "file": "corpus/humano/java/MergeSort.java",
+  "label": "Humano",
+  "lang": "java"
+ },
+ "m16": {
+  "file": "corpus/ia/python/bubble_sort.py",
+  "label": "IA",
+  "lang": "python"
+ },
+ "m17": {
+  "file": "corpus/humano/java/BubbleSort.java",
+  "label": "Humano",
+  "lang": "java"
+ },
+ "m18": {
+  "file": "corpus/ia/python/perfect_number.py",
+  "label": "IA",
+  "lang": "python"
+ },
+ "m19": {
+  "file": "corpus/ia/java/LinearSearch.java",
+  "label": "IA",
+  "lang": "java"
+ },
+ "m20": {
+  "file": "corpus/ia/python/insertion_sort.py",
+  "label": "IA",
+  "lang": "python"
+ },
+ "m21": {
+  "file": "corpus/ia/java/StackArray.java",
+  "label": "IA",
+  "lang": "java"
+ },
+ "m22": {
+  "file": "corpus/ia/python/linear_search.py",
+  "label": "IA",
+  "lang": "python"
+ },
+ "m23": {
+  "file": "corpus/humano/java/PrimeCheck.java",
+  "label": "Humano",
+  "lang": "java"
+ },
+ "m24": {
+  "file": "corpus/humano/python/armstrong_numbers.py",
+  "label": "Humano",
+  "lang": "python"
+ },
+ "m25": {
+  "file": "corpus/humano/java/DecimalToBinary.java",
+  "label": "Humano",
+  "lang": "java"
+ },
+ "m26": {
+  "file": "corpus/ia/java/InsertionSort.java",
+  "label": "IA",
+  "lang": "java"
+ },
+ "m27": {
+  "file": "corpus/humano/java/BinarySearch.java",
+  "label": "Humano",
+  "lang": "java"
+ },
+ "m28": {
+  "file": "corpus/humano/python/linear_search.py",
+  "label": "Humano",
+  "lang": "python"
+ },
+ "m29": {
+  "file": "corpus/ia/java/DecimalToBinary.java",
+  "label": "IA",
+  "lang": "java"
+ },
+ "m30": {
+  "file": "corpus/ia/java/SelectionSort.java",
+  "label": "IA",
+  "lang": "java"
+ },
+ "m31": {
+  "file": "corpus/humano/java/Factorial.java",
+  "label": "Humano",
+  "lang": "java"
+ },
+ "m32": {
+  "file": "corpus/ia/java/ReverseString.java",
+  "label": "IA",
+  "lang": "java"
+ },
+ "m33": {
+  "file": "corpus/ia/java/Armstrong.java",
+  "label": "IA",
+  "lang": "java"
+ },
+ "m34": {
+  "file": "corpus/ia/java/SieveOfEratosthenes.java",
+  "label": "IA",
+  "lang": "java"
+ },
+ "m35": {
+  "file": "corpus/humano/java/LinearSearch.java",
+  "label": "Humano",
+  "lang": "java"
+ },
+ "m36": {
+  "file": "corpus/humano/python/decimal_to_binary.py",
+  "label": "Humano",
+  "lang": "python"
+ },
+ "m37": {
+  "file": "corpus/ia/python/decimal_to_binary.py",
+  "label": "IA",
+  "lang": "python"
+ },
+ "m38": {
+  "file": "corpus/humano/java/QuickSort.java",
+  "label": "Humano",
+  "lang": "java"
+ },
+ "m39": {
+  "file": "corpus/humano/java/ReverseString.java",
+  "label": "Humano",
+  "lang": "java"
+ },
+ "m40": {
+  "file": "corpus/humano/python/check_anagrams.py",
+  "label": "Humano",
+  "lang": "python"
+ },
+ "m41": {
+  "file": "corpus/ia/java/BinarySearch.java",
+  "label": "IA",
+  "lang": "java"
+ },
+ "m42": {
+  "file": "corpus/ia/java/Factorial.java",
+  "label": "IA",
+  "lang": "java"
+ },
+ "m43": {
+  "file": "corpus/humano/python/binary_search.py",
+  "label": "Humano",
+  "lang": "python"
+ },
+ "m44": {
+  "file": "corpus/ia/python/check_anagrams.py",
+  "label": "IA",
+  "lang": "python"
+ },
+ "m45": {
+  "file": "corpus/ia/python/euclidean_gcd.py",
+  "label": "IA",
+  "lang": "python"
+ },
+ "m46": {
+  "file": "corpus/humano/java/StackArray.java",
+  "label": "Humano",
+  "lang": "java"
+ },
+ "m47": {
+  "file": "corpus/humano/python/euclidean_gcd.py",
+  "label": "Humano",
+  "lang": "python"
+ },
+ "m48": {
+  "file": "corpus/humano/python/sieve_of_eratosthenes.py",
+  "label": "Humano",
+  "lang": "python"
+ },
+ "m49": {
+  "file": "corpus/humano/python/bubble_sort.py",
+  "label": "Humano",
+  "lang": "python"
+ },
+ "m50": {
+  "file": "corpus/ia/java/GCD.java",
+  "label": "IA",
+  "lang": "java"
+ },
+ "m51": {
+  "file": "corpus/humano/python/perfect_number.py",
+  "label": "Humano",
+  "lang": "python"
+ },
+ "m52": {
+  "file": "corpus/ia/java/MergeSort.java",
+  "label": "IA",
+  "lang": "java"
+ }
+}

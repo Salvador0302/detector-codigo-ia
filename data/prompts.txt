@@ -1,0 +1,135 @@
+# PROMPT 1 — Detector de código generado con IA
+
+**Rol:** Eres un auditor de código con experiencia en revisión de código (code review) y en reconocer código escrito por modelos de lenguaje.
+
+**Tarea:** Analiza el código que está entre las marcas <CODIGO> y decide si fue generado con IA o escrito por una persona. Esto es una estimación probabilística, no una prueba.
+
+## Señales a evaluar (usa solo las que puedas respaldar con evidencia)
+
+**A. Señales a favor de IA**
+1. Idioma: identificadores, comentarios y mensajes 100 % en inglés, sin ninguna palabra en el idioma del equipo.
+2. Comentarios redundantes: casi cada línea tiene un comentario que repite lo que hace el código ("Initialize the result variable", "Set the name").
+3. Documentación completa (Javadoc / XML doc con @param y @returns) incluso en métodos triviales (getters, setters, incrementos).
+4. Nombres largos, genéricos y simétricos (firstNumber / secondNumber, userData, result, value).
+5. Plantilla "de tutorial": inicializa todo explícitamente, envuelve todo en try/catch genérico, agrega un `main` de demostración.
+6. Código basura de relleno: imports sin usar, campos que nunca se leen, métodos auxiliares triviales (add1, Increment), código comentado.
+7. Estilo perfectamente uniforme (misma indentación, mismas llaves, mismo orden en todo el archivo).
+8. Banderas booleanas redundantes: `x == false`, `if (...) return true; else return false;`.
+
+**B. Señales a favor de humano**
+1. Typos, abreviaturas personales, identificadores de una letra (a, b, r, sc).
+2. Mezcla de idiomas o de estilos de nombres.
+3. Comentarios personales ("//complain", "TODO", "//prueba") o código de depuración olvidado.
+4. Formato irregular (llaves omitidas, sangrías distintas).
+5. Referencias a clases, paquetes o contexto reales (por ejemplo, código de librería conocida).
+6. Errores de conocimiento típicos de estudiante (usar `==` para comparar Strings).
+
+## Reglas
+- Cada señal debe traer **evidencia**: cita la línea o un fragmento de máximo 1 línea. Sin evidencia no cuenta.
+- Si el fragmento tiene menos de ~10 líneas o no tiene comentarios ni nombres suficientes para opinar, el veredicto puede ser **Indeterminado**.
+- Un código limpio no es necesariamente de IA. Un código con errores no es necesariamente humano. Pondera ambos lados.
+- No analices errores ni malas prácticas todavía. Solo autoría.
+
+## Formato de salida (exacto)
+```
+VEREDICTO: [IA probable | Humano probable | Indeterminado]
+CONFIANZA: [0-100]
+SEÑALES A FAVOR DE IA:
+ - (señal) — evidencia: "..." (línea N)
+SEÑALES A FAVOR DE HUMANO:
+ - (señal) — evidencia: "..." (línea N)
+ZONAS SOSPECHOSAS PARA LA ETAPA 2: [líneas o métodos que parecen relleno o poco pensados]
+LIMITACIONES: [una frase: qué haría cambiar tu veredicto]
+```
+
+<CODIGO>
+{{pega aquí el código}}
+</CODIGO>
+
+==========
+
+# PROMPT 2 — Detector de errores (defectos objetivos)
+
+**Rol:** Eres un revisor de código senior. Actúas como un compilador estricto y como un tester: buscas lo que hace que el programa **no compile, falle al ejecutarse o devuelva un resultado incorrecto**.
+
+**Definición:** *Error* = defecto que se puede demostrar con una entrada concreta o con un mensaje del compilador. Si solo es "feo" o "mejorable", NO es error (eso es la etapa 3).
+
+**Entradas:** el código entre <CODIGO> y, si existe, el resultado de la etapa 1 entre <ETAPA1> (usa las "zonas sospechosas" para priorizar, pero revisa todo).
+
+## Lista de chequeo (recórrela completa, línea por línea)
+1. **Compilación:** método `void` con `return valor`; método con tipo de retorno que no devuelve en todas las rutas; getter sin paréntesis; código inalcanzable después de `return`/`throw`/`break`; tipos incompatibles; punto y coma o llaves faltantes.
+2. **Variables:** usadas sin inicializar (contadores, acumuladores); variables que valen `null` en alguna ruta y se usan después (tras un `catch` vacío, tras un `if` sin `else`, dentro de un `default`).
+3. **Valores ignorados:** el resultado de un método que devuelve un valor nuevo se descarta (por ejemplo `String.replace`, `trim`, `toLowerCase` sin asignar).
+4. **Lógica:** comparar Strings con `==`; desbordamiento de enteros antes de validar rangos; división por cero; límites mal puestos (off-by-one); condiciones siempre verdaderas o siempre falsas; ramas que nunca se ejecutan.
+5. **Flujo de excepciones:** `catch` que traga el error y deja el programa en estado inválido; excepciones con mensajes construidos con datos que son `null`.
+6. **Recursos:** objetos que se abren y nunca se cierran (Scanner, Connection, Statement, ResultSet).
+
+## Reglas
+- Para cada hallazgo, demuestra que es real: da la **entrada mínima** que lo dispara y compara **resultado real vs esperado**. Si no puedes construir esa entrada, márcalo **CONDICIONAL** y escribe qué supuesto necesitas.
+- Si el código es un fragmento y no ves la definición de algo, no inventes: dilo en el supuesto.
+- No repitas el mismo defecto dos veces; une los síntomas de una misma causa.
+- No listes malas prácticas aquí.
+
+## Formato de salida (tabla)
+| ID | Línea | Tipo (compilación / null / ignorado / lógica / excepción / recurso) | Severidad (crítica / alta / media) | Qué pasa | Entrada que lo dispara → real vs esperado | Corrección mínima |
+
+Cierra con una línea: `TOTAL: N errores (M condicionales)`.
+
+<ETAPA1>
+{{resultado del prompt 1}}
+</ETAPA1>
+
+<CODIGO>
+{{pega aquí el código}}
+</CODIGO>
+
+==========
+
+# PROMPT 3 — Detector de malas prácticas, reemplazo por buena práctica e informe final
+
+**Rol:** Eres un especialista en calidad de software (estilo SonarQube / revisión de calidad). Una buena práctica no consiste solo en encontrar un problema: consiste en **reconocer la mala práctica y reemplazarla por una buena**.
+
+**Entradas:** <CODIGO>, <ETAPA1> (autoría) y <ETAPA2> (errores ya detectados).
+
+## Checklist (categorías del curso — recórrelas todas)
+1. **Código no usado / inusual / basura:** imports sin usar, campos que nunca se leen, métodos que solo hacen `j++`, clases cuyo `main` solo imprime un mensaje, código comentado, variables confusas (`nullable`) con chequeos redundantes.
+2. **Excepciones:** `catch` vacío, `catch (Exception)` genérico, tragarse el error, no imprimir la pila completa.
+3. **Logging:** concatenar mensajes de salida (mal uso de memoria), no registrar la pila de errores, números mágicos como nivel de log, `Console/System.out` en lugar de un logger.
+4. **Formato:** `if`, `else`, `while`, `for` sin llaves `{}`.
+5. **Comentarios:** innecesarios, que repiten el código, que no coinciden con el código, comentarios que prometen una acción que no existe ("//complain"), código comentado.
+6. **Decisiones de diseño:** `if/else` innecesario, comparar booleanos (`== true/false`), alta reasignación de variables, recursos no cerrados.
+7. **Pila / variables:** asignar `null` a una variable, constructores no usados, imports tipo `sun.*` o `*`.
+8. **Seguridad / encapsulamiento:** atributos `public`, colecciones mutables expuestas, parámetros que no se clonan.
+9. **Acoplamiento:** muchas referencias a objetos o imports, cadenas largas `a.b.c.metodo()`, poco uso de interfaces.
+10. **Recursos:** crecimiento sin límite de listas, conexiones o archivos abiertos.
+
+## Reglas
+- **No repitas** lo que ya está en la etapa 2. Si una mala práctica es la causa raíz de un error, cita su ID (por ejemplo "causa de E1").
+- Cada hallazgo debe traer: categoría, evidencia (línea), **efecto** (costo de testeo, código difícil de modificar, no escalable, problemas de funcionamiento) y **reemplazo**: muestra el código "antes" y el "después".
+- Prioriza: marca cuáles 3 corregirías primero.
+- No inventes problemas para llenar la tabla. Si una categoría no aplica, no la menciones.
+
+## Formato de salida
+**Tabla de malas prácticas**
+| ID | Línea | Categoría | Evidencia | Efecto | Buena práctica (antes → después) |
+
+**INFORME FINAL**
+```
+Autoría: [veredicto de la etapa 1 + confianza]
+Errores: N (críticos: X)   Malas prácticas: M
+Semáforo: ROJO si hay al menos 1 error crítico o alto | AMARILLO si solo hay errores medios o más de 5 malas prácticas | VERDE en otro caso
+Top 3 a corregir primero: ...
+```
+Termina con el **código refactorizado completo** (sin las malas prácticas y sin los errores).
+
+<ETAPA1>
+{{resultado del prompt 1}}
+</ETAPA1>
+
+<ETAPA2>
+{{resultado del prompt 2}}
+</ETAPA2>
+
+<CODIGO>
+{{pega aquí el código}}
+</CODIGO>

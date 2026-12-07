@@ -1,0 +1,461 @@
+{
+ "metrics": {
+  "all": {
+   "n": 52,
+   "tp": 26,
+   "fn": 0,
+   "fp": 0,
+   "tn": 26,
+   "ind": 0,
+   "acc": 1.0,
+   "prec": 1.0,
+   "rec": 1.0,
+   "f1": 1.0,
+   "auc": 1.0
+  },
+  "java": {
+   "n": 32,
+   "tp": 16,
+   "fn": 0,
+   "fp": 0,
+   "tn": 16,
+   "ind": 0,
+   "acc": 1.0,
+   "prec": 1.0,
+   "rec": 1.0,
+   "f1": 1.0,
+   "auc": 1.0
+  },
+  "python": {
+   "n": 20,
+   "tp": 10,
+   "fn": 0,
+   "fp": 0,
+   "tn": 10,
+   "ind": 0,
+   "acc": 1.0,
+   "prec": 1.0,
+   "rec": 1.0,
+   "f1": 1.0,
+   "auc": 1.0
+  }
+ },
+ "rows": [
+  {
+   "label": "IA",
+   "lang": "java",
+   "veredicto": "IA probable",
+   "confianza": 72,
+   "file": "corpus/ia/java/BubbleSort.java",
+   "senal": "Comentario en casi cada paso (\"Traverse through all array elements\") y main de demostración"
+  },
+  {
+   "label": "Humano",
+   "lang": "java",
+   "veredicto": "Humano probable",
+   "confianza": 75,
+   "file": "corpus/humano/java/SelectionSort.java",
+   "senal": "Contexto real de repositorio: \"package Sorts;\" e interfaz SortAlgorithm"
+  },
+  {
+   "label": "IA",
+   "lang": "java",
+   "veredicto": "IA probable",
+   "confianza": 70,
+   "file": "corpus/ia/java/CheckAnagrams.java",
+   "senal": "Nombres simétricos normalizedFirst/normalizedSecond y comentarios explicativos por bloque"
+  },
+  {
+   "label": "Humano",
+   "lang": "java",
+   "veredicto": "Humano probable",
+   "confianza": 80,
+   "file": "corpus/humano/java/Armstrong.java",
+   "senal": "Typo en identificador \"isArmStrong\" y for con cuerpo vacío irregular"
+  },
+  {
+   "label": "Humano",
+   "lang": "java",
+   "veredicto": "Humano probable",
+   "confianza": 75,
+   "file": "corpus/humano/java/InsertionSort.java",
+   "senal": "Referencia a contexto real: \"import static Sorts.SortUtils.less;\""
+  },
+  {
+   "label": "IA",
+   "lang": "python",
+   "veredicto": "IA probable",
+   "confianza": 70,
+   "file": "corpus/ia/python/sieve_of_eratosthenes.py",
+   "senal": "Docstring completo Args/Returns/Raises y comentarios explicativos uniformes"
+  },
+  {
+   "label": "IA",
+   "lang": "java",
+   "veredicto": "IA probable",
+   "confianza": 68,
+   "file": "corpus/ia/java/QuickSort.java",
+   "senal": "Javadoc en métodos simples y comentario \"Partition the array and get the pivot index\""
+  },
+  {
+   "label": "Humano",
+   "lang": "python",
+   "veredicto": "Humano probable",
+   "confianza": 75,
+   "file": "corpus/humano/python/insertion_sort.py",
+   "senal": "Instrucciones de repo \"python3 -m doctest -v insertion_sort.py\" y lógica idiosincrática con temp_index"
+  },
+  {
+   "label": "Humano",
+   "lang": "java",
+   "veredicto": "Humano probable",
+   "confianza": 82,
+   "file": "corpus/humano/java/SieveOfEratosthenes.java",
+   "senal": "Autor real \"@author Varun Upadhyay (https://github.com/varunu28)\""
+  },
+  {
+   "label": "Humano",
+   "lang": "java",
+   "veredicto": "Humano probable",
+   "confianza": 85,
+   "file": "corpus/humano/java/GCD.java",
+   "senal": "Typo \"Overide\", @author Oskar Enmalm y for sin llaves"
+  },
+  {
+   "label": "IA",
+   "lang": "python",
+   "veredicto": "IA probable",
+   "confianza": 70,
+   "file": "corpus/ia/python/binary_search.py",
+   "senal": "Docstring Args/Returns y comentarios simétricos \"The target must be in the right half\""
+  },
+  {
+   "label": "Humano",
+   "lang": "java",
+   "veredicto": "Humano probable",
+   "confianza": 72,
+   "file": "corpus/humano/java/CheckAnagrams.java",
+   "senal": "Identificadores cortos s1, l1, cnt y \"package strings;\""
+  },
+  {
+   "label": "IA",
+   "lang": "java",
+   "veredicto": "IA probable",
+   "confianza": 72,
+   "file": "corpus/ia/java/PrimeCheck.java",
+   "senal": "Comentario en cada condición (\"2 is the only even prime number\") y main de demostración"
+  },
+  {
+   "label": "IA",
+   "lang": "python",
+   "veredicto": "IA probable",
+   "confianza": 68,
+   "file": "corpus/ia/python/armstrong_numbers.py",
+   "senal": "Docstring completo Args/Returns/Examples en función corta"
+  },
+  {
+   "label": "Humano",
+   "lang": "java",
+   "veredicto": "Humano probable",
+   "confianza": 78,
+   "file": "corpus/humano/java/MergeSort.java",
+   "senal": "Contexto de repo \"package Sorts;\" y descuido en main (usa arr en vez de stringArray)"
+  },
+  {
+   "label": "IA",
+   "lang": "python",
+   "veredicto": "IA probable",
+   "confianza": 62,
+   "file": "corpus/ia/python/bubble_sort.py",
+   "senal": "Comentarios redundantes \"Swap adjacent elements if they are in the wrong order\""
+  },
+  {
+   "label": "Humano",
+   "lang": "java",
+   "veredicto": "Humano probable",
+   "confianza": 82,
+   "file": "corpus/humano/java/BubbleSort.java",
+   "senal": "Dos @author con perfiles de GitHub reales"
+  },
+  {
+   "label": "IA",
+   "lang": "python",
+   "veredicto": "IA probable",
+   "confianza": 70,
+   "file": "corpus/ia/python/perfect_number.py",
+   "senal": "Comentarios explicativos (\"Only check divisors up to the square root for efficiency\") y docstring completo"
+  },
+  {
+   "label": "IA",
+   "lang": "java",
+   "veredicto": "IA probable",
+   "confianza": 60,
+   "file": "corpus/ia/java/LinearSearch.java",
+   "senal": "Javadoc completo en búsqueda trivial y main de demostración"
+  },
+  {
+   "label": "IA",
+   "lang": "python",
+   "veredicto": "IA probable",
+   "confianza": 68,
+   "file": "corpus/ia/python/insertion_sort.py",
+   "senal": "Comentarios que repiten el código (\"Insert the key at its correct position\")"
+  },
+  {
+   "label": "IA",
+   "lang": "java",
+   "veredicto": "IA probable",
+   "confianza": 75,
+   "file": "corpus/ia/java/StackArray.java",
+   "senal": "Javadoc con @return en métodos triviales como isEmpty/size"
+  },
+  {
+   "label": "IA",
+   "lang": "python",
+   "veredicto": "IA probable",
+   "confianza": 68,
+   "file": "corpus/ia/python/linear_search.py",
+   "senal": "Docstring incluso en main: \"Example usage of the linear search function.\""
+  },
+  {
+   "label": "Humano",
+   "lang": "java",
+   "veredicto": "Humano probable",
+   "confianza": 68,
+   "file": "corpus/humano/java/PrimeCheck.java",
+   "senal": "\"package Maths;\", Javadoc irregular \"/***\" e identificador n"
+  },
+  {
+   "label": "Humano",
+   "lang": "python",
+   "veredicto": "Humano probable",
+   "confianza": 78,
+   "file": "corpus/humano/python/armstrong_numbers.py",
+   "senal": "Sombra de built-in \"sum = 0\" y comentario con error gramatical \"all number will be raised\""
+  },
+  {
+   "label": "Humano",
+   "lang": "java",
+   "veredicto": "Humano probable",
+   "confianza": 85,
+   "file": "corpus/humano/java/DecimalToBinary.java",
+   "senal": "Variables de una letra \"int n, b = 0, c = 0, d;\" y \"String args[]\""
+  },
+  {
+   "label": "IA",
+   "lang": "java",
+   "veredicto": "IA probable",
+   "confianza": 68,
+   "file": "corpus/ia/java/InsertionSort.java",
+   "senal": "Comentarios explicativos por paso y main \"Before sorting/After sorting\""
+  },
+  {
+   "label": "Humano",
+   "lang": "java",
+   "veredicto": "Humano probable",
+   "confianza": 82,
+   "file": "corpus/humano/java/BinarySearch.java",
+   "senal": "@author reales y \"if (right < left) return -1; // this means that the key not found\""
+  },
+  {
+   "label": "Humano",
+   "lang": "python",
+   "veredicto": "Humano probable",
+   "confianza": 72,
+   "file": "corpus/humano/python/linear_search.py",
+   "senal": "Docstring contradictorio \"or None if item is not found\" y comandos de repo"
+  },
+  {
+   "label": "IA",
+   "lang": "java",
+   "veredicto": "IA probable",
+   "confianza": 68,
+   "file": "corpus/ia/java/DecimalToBinary.java",
+   "senal": "Comentarios explicativos (\"The remainders are collected in reverse order\") y main de prueba"
+  },
+  {
+   "label": "IA",
+   "lang": "java",
+   "veredicto": "IA probable",
+   "confianza": 72,
+   "file": "corpus/ia/java/SelectionSort.java",
+   "senal": "Javadoc con @param en helper trivial swap"
+  },
+  {
+   "label": "Humano",
+   "lang": "java",
+   "veredicto": "Humano probable",
+   "confianza": 75,
+   "file": "corpus/humano/java/Factorial.java",
+   "senal": "for con cuerpo vacío \"for (int i = 1; i <= n; factorial *= i, ++i)\" y package Maths"
+  },
+  {
+   "label": "IA",
+   "lang": "java",
+   "veredicto": "IA probable",
+   "confianza": 70,
+   "file": "corpus/ia/java/ReverseString.java",
+   "senal": "Javadoc completo y main demo \"Hello, World!\""
+  },
+  {
+   "label": "IA",
+   "lang": "java",
+   "veredicto": "IA probable",
+   "confianza": 68,
+   "file": "corpus/ia/java/Armstrong.java",
+   "senal": "Javadoc y comentario explicativo \"Sum each digit raised to the power...\""
+  },
+  {
+   "label": "IA",
+   "lang": "java",
+   "veredicto": "IA probable",
+   "confianza": 70,
+   "file": "corpus/ia/java/SieveOfEratosthenes.java",
+   "senal": "Comentarios por bloque (\"Collect all prime numbers\") y estilo uniforme"
+  },
+  {
+   "label": "Humano",
+   "lang": "java",
+   "veredicto": "Humano probable",
+   "confianza": 80,
+   "file": "corpus/humano/java/LinearSearch.java",
+   "senal": "@author reales y errores de redacción \"(an binary search works only...)\""
+  },
+  {
+   "label": "Humano",
+   "lang": "python",
+   "veredicto": "Humano probable",
+   "confianza": 70,
+   "file": "corpus/humano/python/decimal_to_binary.py",
+   "senal": "Doctests idiosincráticos y nombre corto \"str(e) for e in binary\""
+  },
+  {
+   "label": "IA",
+   "lang": "python",
+   "veredicto": "IA probable",
+   "confianza": 66,
+   "file": "corpus/ia/python/decimal_to_binary.py",
+   "senal": "Comentarios explicativos y docstring Args/Returns uniforme"
+  },
+  {
+   "label": "Humano",
+   "lang": "java",
+   "veredicto": "Humano probable",
+   "confianza": 85,
+   "file": "corpus/humano/java/QuickSort.java",
+   "senal": "Typo \"Ramdomize\" y @author reales"
+  },
+  {
+   "label": "Humano",
+   "lang": "java",
+   "veredicto": "Humano probable",
+   "confianza": 75,
+   "file": "corpus/humano/java/ReverseString.java",
+   "senal": "Error gramatical \"easiest way to reverses the string\" y nombre reverse2"
+  },
+  {
+   "label": "Humano",
+   "lang": "python",
+   "veredicto": "Humano probable",
+   "confianza": 72,
+   "file": "corpus/humano/python/check_anagrams.py",
+   "senal": "Mezcla de estilos de nombres \"input_A\" y referencia \"wiki:\""
+  },
+  {
+   "label": "IA",
+   "lang": "java",
+   "veredicto": "IA probable",
+   "confianza": 72,
+   "file": "corpus/ia/java/BinarySearch.java",
+   "senal": "Comentarios redundantes \"Target not found\" / \"Target is in the left half\""
+  },
+  {
+   "label": "IA",
+   "lang": "java",
+   "veredicto": "IA probable",
+   "confianza": 70,
+   "file": "corpus/ia/java/Factorial.java",
+   "senal": "Comentarios \"// Base case\" / \"// Recursive case\" y Javadoc completo"
+  },
+  {
+   "label": "Humano",
+   "lang": "python",
+   "veredicto": "Humano probable",
+   "confianza": 70,
+   "file": "corpus/humano/python/binary_search.py",
+   "senal": "Contexto real de repo: doctest de binary_search.py e interfaz de bisect de la stdlib"
+  },
+  {
+   "label": "IA",
+   "lang": "python",
+   "veredicto": "IA probable",
+   "confianza": 68,
+   "file": "corpus/ia/python/check_anagrams.py",
+   "senal": "Nombres simétricos normalized_first/normalized_second y docstring completo"
+  },
+  {
+   "label": "IA",
+   "lang": "python",
+   "veredicto": "IA probable",
+   "confianza": 65,
+   "file": "corpus/ia/python/euclidean_gcd.py",
+   "senal": "Docstring Args/Returns repetido en función recursiva trivial"
+  },
+  {
+   "label": "Humano",
+   "lang": "java",
+   "veredicto": "Humano probable",
+   "confianza": 85,
+   "file": "corpus/humano/java/StackArray.java",
+   "senal": "Comentarios personales \"don't forget push after resizing\" y \"cant peek\""
+  },
+  {
+   "label": "Humano",
+   "lang": "python",
+   "veredicto": "Humano probable",
+   "confianza": 80,
+   "file": "corpus/humano/python/euclidean_gcd.py",
+   "senal": "Typo \"euclicedan gcd algorithm\""
+  },
+  {
+   "label": "Humano",
+   "lang": "python",
+   "veredicto": "Humano probable",
+   "confianza": 85,
+   "file": "corpus/humano/python/sieve_of_eratosthenes.py",
+   "senal": "Typo \"Eratosthones\" y créditos a contribuidores de GitHub"
+  },
+  {
+   "label": "Humano",
+   "lang": "python",
+   "veredicto": "Humano probable",
+   "confianza": 72,
+   "file": "corpus/humano/python/bubble_sort.py",
+   "senal": "Docstring estilo repo \"Pure implementation of bubble sort\" y medición de tiempo ad hoc"
+  },
+  {
+   "label": "IA",
+   "lang": "java",
+   "veredicto": "IA probable",
+   "confianza": 68,
+   "file": "corpus/ia/java/GCD.java",
+   "senal": "Comentario \"Work with absolute values to handle negative inputs\" y main demo"
+  },
+  {
+   "label": "Humano",
+   "lang": "python",
+   "veredicto": "Humano probable",
+   "confianza": 78,
+   "file": "corpus/humano/python/perfect_number.py",
+   "senal": "Error de conocimiento \"Other examples of Perfect Numbers: 28, 486\""
+  },
+  {
+   "label": "IA",
+   "lang": "java",
+   "veredicto": "IA probable",
+   "confianza": 72,
+   "file": "corpus/ia/java/MergeSort.java",
+   "senal": "Comentarios por bloque (\"Copy any remaining elements\") y Javadoc completo con @param alineados"
+  }
+ ]
+}
